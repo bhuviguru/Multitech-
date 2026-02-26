@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 220 25% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 25% 10%;
+
+    --primary: 38 92% 50%;
+    --primary-foreground: 220 25% 10%;
+
+    --secondary: 220 15% 92%;
+    --secondary-foreground: 220 25% 10%;
+
+    --muted: 220 15% 94%;
+    --muted-foreground: 220 10% 46%;
+
+    --accent: 220 20% 96%;
+    --accent-foreground: 220 25% 10%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 88%;
+    --input: 220 15% 88%;
+    --ring: 38 92% 50%;
+
+    --radius: 0.625rem;
+
+    --sidebar-background: 220 20% 97%;
+    --sidebar-foreground: 220 25% 10%;
+    --sidebar-primary: 38 92% 50%;
+    --sidebar-primary-foreground: 220 25% 10%;
+    --sidebar-accent: 220 15% 92%;
+    --sidebar-accent-foreground: 220 25% 10%;
+    --sidebar-border: 220 15% 88%;
+    --sidebar-ring: 38 92% 50%;
+
+    /* Custom tokens */
+    --hero-gradient: linear-gradient(135deg, hsl(220 25% 10%) 0%, hsl(220 20% 18%) 50%, hsl(225 22% 14%) 100%);
+    --amber-glow: 0 0 40px hsl(38 92% 50% / 0.15);
+    --card-shadow: 0 1px 3px hsl(220 25% 10% / 0.04), 0 4px 12px hsl(220 25% 10% / 0.06);
+    --card-shadow-hover: 0 4px 16px hsl(220 25% 10% / 0.08), 0 8px 24px hsl(220 25% 10% / 0.1);
+
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'IBM Plex Sans', sans-serif;
+
+    --surface: 220 15% 98%;
+    --surface-foreground: 220 25% 10%;
+    --success: 152 60% 40%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 220 25% 10%;
+    --info: 210 80% 52%;
+    --info-foreground: 0 0% 100%;
+  }
+
+  .dark {
+    --background: 220 25% 7%;
+    --foreground: 220 15% 92%;
+
+    --card: 220 22% 10%;
+    --card-foreground: 220 15% 92%;
+
+    --popover: 220 22% 10%;
+    --popover-foreground: 220 15% 92%;
+
+    --primary: 38 92% 50%;
+    --primary-foreground: 220 25% 7%;
+
+    --secondary: 220 18% 15%;
+    --secondary-foreground: 220 15% 92%;
+
+    --muted: 220 18% 15%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 220 18% 15%;
+    --accent-foreground: 220 15% 92%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 18% 18%;
+    --input: 220 18% 18%;
+    --ring: 38 92% 50%;
+
+    --sidebar-background: 220 25% 7%;
+    --sidebar-foreground: 220 15% 92%;
+    --sidebar-primary: 38 92% 50%;
+    --sidebar-primary-foreground: 220 25% 7%;
+    --sidebar-accent: 220 18% 15%;
+    --sidebar-accent-foreground: 220 15% 92%;
+    --sidebar-border: 220 18% 18%;
+    --sidebar-ring: 38 92% 50%;
+
+    --hero-gradient: linear-gradient(135deg, hsl(220 25% 5%) 0%, hsl(220 22% 10%) 50%, hsl(225 20% 8%) 100%);
+    --card-shadow: 0 1px 3px hsl(0 0% 0% / 0.2), 0 4px 12px hsl(0 0% 0% / 0.3);
+    --card-shadow-hover: 0 4px 16px hsl(0 0% 0% / 0.3), 0 8px 24px hsl(0 0% 0% / 0.4);
+
+    --surface: 220 20% 12%;
+    --surface-foreground: 220 15% 92%;
+    --success: 152 60% 45%;
+    --success-foreground: 220 25% 7%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .hero-gradient {
+    background: var(--hero-gradient);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(38 92% 50%), hsl(38 80% 65%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .card-elevated {
+    box-shadow: var(--card-shadow);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+
+  .card-elevated:hover {
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-1px);
+  }
+
+  .glow-amber {
+    box-shadow: var(--amber-glow);
+  }
+}
